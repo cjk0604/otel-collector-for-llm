@@ -1,0 +1,52 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: "0.0.0.0:4318"
+        cors:
+          allowed_origins: ["*"]
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 100
+    send_batch_max_size: 500
+
+  resource:
+    attributes:
+      - key: "deployment.environment"
+        value: "production"
+        action: upsert
+
+exporters:
+  googlecloud:
+    project: "PROJECT_ID"
+
+    log:
+      default_log_name: "otel-genai-traces"
+
+    trace:
+      attribute_mappings: []
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch, resource]
+      exporters: [googlecloud]
+
+    logs:
+      receivers: [otlp]
+      processors: [batch, resource]
+      exporters: [googlecloud]
+
+    metrics:
+      receivers: [otlp]
+      processors: [batch, resource]
+      exporters: [googlecloud]
+
+  extensions: [health_check]
+
+extensions:
+  health_check:
+    endpoint: "0.0.0.0:13133"

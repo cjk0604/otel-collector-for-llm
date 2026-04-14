@@ -1,0 +1,7 @@
+project_id           = "my-gcp-project"
+region               = "us-central1"
+otel_collector_image = "us-central1-docker.pkg.dev/my-gcp-project/otel/collector:v1"
+bigquery_dataset_id  = "vertex_ai_logs"
+bigquery_location    = "US"
+min_instances        = 1
+max_instances        = 5
